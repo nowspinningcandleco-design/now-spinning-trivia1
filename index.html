@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Now Spinning Trivia</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Grandstander:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#eac255;font-family:'Inter',sans-serif;padding:20px;}
+.wrap{max-width:700px;margin:0 auto;color:#2a1f00;}
+.hero{background:linear-gradient(135deg,#ca5038,#e8a030);border-radius:14px;padding:22px 20px;text-align:center;margin-bottom:20px;}
+.hero-tag{font-family:'Fredoka One',cursive;font-size:1rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.9);margin-bottom:6px;}
+.hero-title{font-family:'Grandstander',cursive;font-size:2.2rem;font-weight:900;color:#fff;line-height:1.1;margin-bottom:10px;}
+.hero-sub{font-size:1.05rem;color:#fff;line-height:1.5;margin-bottom:16px;}
+.hero-prizes{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;}
+.pill{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);border-radius:20px;padding:6px 14px;font-size:.9rem;font-weight:700;color:#fff;white-space:nowrap;}
+.pill.gold{background:#2a1f00;border-color:#2a1f00;color:#eac255;}
+.logo{text-align:center;margin-bottom:20px;}
+.rec-scene{display:inline-block;position:relative;width:100px;height:100px;margin-bottom:8px;}
+.record{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at center,#1a1a1a 0%,#1a1a1a 18%,#222 18%,#222 20%,#1a1a1a 20%,#1a1a1a 22%,#2a2a2a 22%,#2a2a2a 38%,#1a1a1a 38%,#1a1a1a 40%,#2a2a2a 40%,#2a2a2a 55%,#1a1a1a 55%,#1a1a1a 57%,#2a2a2a 57%,#2a2a2a 100%);border:3px solid #333;position:absolute;top:0;left:0;animation:spin 4s linear infinite;}
+.logo-img{width:66px;height:66px;border-radius:50%;object-fit:cover;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);animation:spin 4s linear infinite;z-index:2;border:2px solid #333;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.arm{position:absolute;top:-6px;right:-16px;width:48px;height:6px;background:linear-gradient(90deg,#888,#bbb,#888);border-radius:3px;transform-origin:right center;transform:rotate(28deg);z-index:3;}
+.arm::after{content:'';position:absolute;left:0;top:-3px;width:9px;height:11px;background:#ca5038;border-radius:2px;}
+.brand{font-family:'Fredoka One',cursive;font-size:1.2rem;letter-spacing:.06em;color:#2a1f00;}
+.brand span{color:#ca5038;}
+.tabs{display:flex;gap:8px;margin-bottom:16px;}
+.tab{flex:1;padding:11px;background:rgba(0,0,0,.1);border:1.5px solid rgba(0,0,0,.2);border-radius:10px;color:rgba(42,31,0,.6);font-size:.95rem;font-weight:600;cursor:pointer;text-align:center;}
+.tab.on{border-color:#ca5038;color:#2a1f00;background:rgba(202,80,56,.15);}
+.card{background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.08);}
+.screen{display:none;}.screen.on{display:block;}
+.lbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.ltag{background:#ca5038;color:#fff;font-weight:700;font-size:.82rem;letter-spacing:.1em;padding:5px 14px;border-radius:20px;text-transform:uppercase;}
+.ptrack{background:rgba(0,0,0,.1);border-radius:8px;height:8px;margin-bottom:22px;overflow:hidden;}
+.pfill{background:#ca5038;height:100%;border-radius:8px;transition:width .5s ease;}
+.question{font-family:'Grandstander',cursive;font-size:1.25rem;line-height:1.5;margin-bottom:20px;min-height:60px;color:#2a1f00;}
+.qcount{font-size:.85rem;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.opt{background:#f6f1e3;border:1.5px solid #ddd;color:#2a1f00;padding:15px 16px;border-radius:10px;text-align:left;cursor:pointer;font-size:1rem;font-family:'Inter',sans-serif;width:100%;display:block;}
+.opt:hover{border-color:#ca5038;background:#fff5e6;}
+.opt.ok{background:#e6f4e6!important;border-color:#5a9e5a!important;color:#2a5a2a!important;}
+.opt.no{background:#fde8e4!important;border-color:#ca5038!important;color:#8a1a00!important;}
+.fb{text-align:center;min-height:28px;font-weight:600;font-size:1rem;margin-bottom:8px;color:#2a1f00;}
+.fb.g{color:#2a6b2a;}.fb.b{color:#ca5038;}
+.btn{width:100%;background:#ca5038;color:#fff;border:none;padding:15px;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;display:block;text-align:center;text-decoration:none;font-family:'Inter',sans-serif;box-sizing:border-box;}
+.btn:hover{opacity:.88;}
+.claim{width:100%;background:#eac255;color:#2a1f00;border:none;padding:15px;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;display:block;text-align:center;font-family:'Inter',sans-serif;box-sizing:border-box;}
+.sec{width:100%;background:#f6f1e3;border:1.5px solid #ddd;color:#2a1f00;padding:15px;border-radius:10px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:10px;font-family:'Inter',sans-serif;box-sizing:border-box;}
+.sec:hover{border-color:#ca5038;}
+.nxt{display:none;}
+.loading{text-align:center;padding:32px 0;color:#888;}
+.mrec{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at center,#1a1a1a 0 30%,#2a2a2a 30% 100%);border:2px solid #555;animation:spin 1.2s linear infinite;margin:0 auto 10px;}
+.wtitle{font-family:'Grandstander',cursive;font-size:1.8rem;line-height:1.2;margin-bottom:12px;color:#2a1f00;}
+.wsub{color:#555;font-size:1rem;margin-bottom:20px;line-height:1.7;}
+.lprev{display:flex;flex-direction:column;gap:8px;margin-bottom:22px;}
+.lrow{display:flex;align-items:center;gap:12px;background:#f6f1e3;border-radius:10px;padding:12px 14px;font-size:1rem;color:#2a1f00;}
+.lnum{background:#ca5038;color:#fff;font-weight:800;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem;}
+.lprize{color:#ca5038;font-weight:700;margin-left:auto;}
+.rules{background:#fff5e6;border:1px solid #eac255;border-radius:10px;padding:14px 16px;margin-bottom:20px;font-size:1rem;color:#2a1f00;line-height:1.7;}
+.rules strong{color:#ca5038;}
+.ci{font-size:2.2rem;margin-bottom:10px;text-align:center;font-family:'Grandstander',cursive;color:#ca5038;}
+.ct{font-family:'Grandstander',cursive;font-size:1.8rem;text-align:center;margin-bottom:8px;color:#2a1f00;}
+.cs{color:#555;text-align:center;margin-bottom:20px;font-size:1rem;}
+.pbox{background:#fff5e6;border:1.5px solid #eac255;border-radius:12px;padding:20px;text-align:center;margin-bottom:20px;}
+.plbl{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:#ca5038;margin-bottom:6px;}
+.pname{font-family:'Grandstander',cursive;font-size:1.4rem;margin-bottom:6px;color:#2a1f00;}
+.pcode{background:#2a1f00;border-radius:8px;padding:10px 16px;font-size:1.2rem;font-weight:700;letter-spacing:.15em;color:#eac255;margin-top:8px;display:inline-block;}
+.pdesc{font-size:.9rem;color:#888;margin-top:6px;}
+.eform{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+.eform input{background:#f6f1e3;border:1.5px solid #ddd;color:#2a1f00;padding:14px 16px;border-radius:10px;font-size:1rem;font-family:'Inter',sans-serif;outline:none;width:100%;box-sizing:border-box;}
+.eform input:focus{border-color:#eac255;}
+.eform input::placeholder{color:#aaa;}
+.enote{font-size:.85rem;color:#888;text-align:center;margin-bottom:14px;}
+.eerr{color:#ca5038;font-size:.9rem;text-align:center;min-height:20px;margin-bottom:6px;}
+.rs{text-align:center;margin:14px 0 20px;}
+.rs .big{font-size:3rem;font-weight:800;color:#ca5038;}
+.rs .lbl{color:#888;font-size:.95rem;}
+.sd{text-align:center;margin-bottom:14px;}
+.sd .big{font-size:2.4rem;font-weight:800;color:#ca5038;}
+.sd .lbl{color:#888;font-size:.9rem;}
+.plist{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.prow{background:#fff5e6;border:1px solid #eac255;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:1rem;color:#2a1f00;}
+.prow-lv{font-weight:700;color:#ca5038;min-width:60px;}
+.prow-code{font-weight:700;letter-spacing:.1em;color:#ca5038;margin-left:auto;}
+.sb{background:#f6f1e3;border-radius:10px;padding:14px;margin-bottom:18px;font-size:.9rem;color:#555;line-height:1.8;}
+.sb strong{color:#2a1f00;}
+.lbh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.lbt{font-family:'Grandstander',cursive;font-size:1.5rem;color:#2a1f00;}
+.lbc{background:none;border:none;color:#aaa;font-size:.82rem;cursor:pointer;text-decoration:underline;}
+.lbtbl{width:100%;border-collapse:collapse;}
+.lbtbl th{text-align:left;font-size:.78rem;text-transform:uppercase;color:#aaa;padding:8px 10px;border-bottom:1px solid #eee;}
+.lbtbl td{padding:11px 10px;border-bottom:1px solid #f0f0f0;font-size:.9rem;color:#2a1f00;}
+.lbtbl tr:last-child td{border-bottom:none;}
+.lbrank{font-weight:800;color:#ca5038;width:36px;}
+.lbname{font-weight:600;}
+.lbsc{color:#ca5038;font-weight:700;text-align:right;}
+.lbempty{text-align:center;color:#aaa;padding:36px;font-size:1rem;}
+.timer{font-size:.95rem;color:#ca5038;font-weight:700;}
+.lives{font-size:.95rem;color:#2a1f00;letter-spacing:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-tag">Play &amp; Win</div>
+    <div class="hero-title">Win Up To 25% Off!</div>
+    <div class="hero-sub">Answer 5 perfect music trivia questions to unlock a discount code.</div>
+    <div class="hero-prizes">
+      <div class="pill">Level 1 - 5% off</div>
+      <div class="pill">Level 3 - 15% off</div>
+      <div class="pill gold">Level 5 - 25% off</div>
+    </div>
+  </div>
+  <div class="logo">
+    <div class="rec-scene">
+      <div class="record"></div>
+      <img class="logo-img" src="https://cdn.shopify.com/s/files/1/0601/9285/0019/files/Now_Spinning_Candle_Co_Logo.png?v=1756779034" alt="Now Spinning"/>
+      <div class="arm"></div>
+    </div>
+    <div class="brand">NOW <span>SPINNING</span><br>CANDLE CO.</div>
+  </div>
+  <div class="tabs">
+    <div class="tab on" id="tab1" onclick="showTab('game')">Play</div>
+    <div class="tab" id="tab2" onclick="showTab('lb')">Leaderboard</div>
+  </div>
+  <div id="gameArea">
+    <div class="card screen on" id="sWelcome">
+      <div class="wtitle">Play Now Spinning Trivia</div>
+      <p class="wsub">Spin through 5 levels - but you need a perfect score to unlock each prize.</p>
+      <div class="rules"><strong>How to win:</strong> Get <strong>5/5 correct</strong> to unlock that level's discount code. Miss one? Retry - but the clock keeps ticking.</div>
+      <div class="lprev">
+        <div class="lrow"><div class="lnum">1</div><span>Easy</span><span class="lprize">5% off</span></div>
+        <div class="lrow"><div class="lnum">2</div><span>Getting Groovy</span><span class="lprize">10% off</span></div>
+        <div class="lrow"><div class="lnum">3</div><span>Mid-tempo</span><span class="lprize">15% off</span></div>
+        <div class="lrow"><div class="lnum">4</div><span>Deep Cuts</span><span class="lprize">20% off</span></div>
+        <div class="lrow"><div class="lnum">5</div><span>Vinyl Nerd</span><span class="lprize">25% off</span></div>
+      </div>
+      <button class="btn" onclick="startGame()">Press Play</button>
+    </div>
+    <div class="card screen" id="sGame">
+      <div class="lbar">
+        <div class="ltag" id="lvTag">Level 1</div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div class="timer" id="timerEl">0:00</div>
+          <div class="lives" id="livesEl">+ + +</div>
+        </div>
+      </div>
+      <div class="ptrack"><div class="pfill" id="pFill" style="width:0%"></div></div>
+      <div id="qArea"><div class="loading"><div class="mrec"></div><p>Cueing up your question...</p></div></div>
+    </div>
+    <div class="card screen" id="sRetry">
+      <div class="ci" style="color:#ca5038;">Miss</div>
+      <div class="ct">So Close</div>
+      <div class="cs">You need <strong>5/5</strong> to unlock the prize. Give it another spin.</div>
+      <div class="rs"><div class="big" id="retryScore">0/5</div><div class="lbl">correct this attempt</div></div>
+      <button class="btn" onclick="retryLevel()">Retry This Level</button>
+      <button class="sec" onclick="restartGame()">Start From Level 1</button>
+    </div>
+    <div class="card screen" id="sEmail">
+      <div class="ci">Yes!</div>
+      <div class="ct" id="emailTitle">Perfect Score</div>
+      <div class="cs">Enter your details to claim your prize.</div>
+      <div class="eform">
+        <input type="text" id="nameIn" placeholder="Your first name" maxlength="50"/>
+        <input type="email" id="emailIn" placeholder="Your email address" maxlength="100"/>
+      </div>
+      <div class="eerr" id="emailErr"></div>
+      <div class="enote">We will add you to the Now Spinning VIP list - no spam, just good vibes and exclusive offers.</div>
+      <button class="claim" onclick="submitEmail()">Claim My Prize</button>
+      <button class="sec" onclick="skipEmail()">Skip and continue without prize</button>
+    </div>
+    <div class="card screen" id="sLvDone">
+      <div class="ci" id="doneIcon">Nice!</div>
+      <div class="ct" id="doneTitle">Level Complete</div>
+      <div class="cs" id="doneSub"></div>
+      <div class="pbox">
+        <div class="plbl">Your Prize</div>
+        <div class="pname" id="prizeName"></div>
+        <div class="pcode" id="prizeCode"></div>
+        <div class="pdesc" id="prizeDesc"></div>
+      </div>
+      <button class="btn" id="nextLvBtn" onclick="nextLevel()">Next Level</button>
+      <button class="sec" onclick="restartGame()">Start Over</button>
+    </div>
+    <div class="card screen" id="sOver">
+      <div class="ci" style="color:#ca5038;">Out</div>
+      <div class="ct">The Needle Skipped</div>
+      <div class="cs">Ran out of lives - but every legend starts somewhere.</div>
+      <div class="sd"><div class="big" id="overScore">0</div><div class="lbl">questions answered correctly</div></div>
+      <div id="overWrap" style="display:none;"><p style="color:#ca5038;font-weight:600;margin-bottom:10px;text-align:center;">Prizes you unlocked</p><div class="plist" id="overPrizes"></div></div>
+      <button class="btn" onclick="restartGame()">Try Again</button>
+    </div>
+    <div class="card screen" id="sFinal">
+      <div class="ci">Gold!</div>
+      <div class="ct">Vinyl Nerd Status: Unlocked</div>
+      <div class="cs">You smashed all 5 levels. Mish would be impressed.</div>
+      <div class="sb" id="finalScore"></div>
+      <div class="plist" id="finalPrizes"></div>
+      <p style="color:#888;font-size:.85rem;text-align:center;margin-bottom:14px;">Use codes at checkout on <strong style="color:#2a1f00;">nowspinning.com.au</strong>. One code per order. Valid 30 days.</p>
+      <a href="https://nowspinning.com.au/collections/all" class="btn" target="_parent">Shop Now Spinning</a>
+      <button class="sec" onclick="restartGame()">Play Again</button>
+    </div>
+  </div>
+  <div id="lbArea" style="display:none;">
+    <div class="card">
+      <div class="lbh"><div class="lbt">Hall of Fame</div><button class="lbc" onclick="clearLb()">Clear all</button></div>
+      <div id="lbContent"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var NK='XVuPGu',NL='RHUBH7';
+var LV=[
+  {n:'Easy',q:5,lv:3,prize:'5% off your order',code:'SPIN5',desc:'Apply at checkout on nowspinning.com.au'},
+  {n:'Getting Groovy',q:5,lv:3,prize:'10% off your order',code:'SPIN10',desc:'Apply at checkout on nowspinning.com.au'},
+  {n:'Mid-tempo',q:5,lv:3,prize:'15% off your order',code:'SPIN15',desc:'Apply at checkout on nowspinning.com.au'},
+  {n:'Deep Cuts',q:5,lv:3,prize:'20% off your order',code:'SPIN20',desc:'Apply at checkout on nowspinning.com.au'},
+  {n:'Vinyl Nerd',q:5,lv:2,prize:'25% off your order',code:'SPIN25',desc:'Best prize! Apply at checkout on nowspinning.com.au'}
+];
+var Q=[
+  {q:'Which artist released Thriller in 1982?',o:['Prince','Michael Jackson','David Bowie','Elton John'],c:1},
+  {q:'Taylor Swifts debut single was?',o:['Love Story','Fearless','Tim McGraw','Our Song'],c:2},
+  {q:'Which band performed Bohemian Rhapsody?',o:['Rolling Stones','Led Zeppelin','Queen','The Beatles'],c:2},
+  {q:'Kendrick Lamar won a Pulitzer for which album?',o:['Good Kid MAAD City','To Pimp a Butterfly','DAMN.','Mr. Morale'],c:2},
+  {q:'Billie Eilish released Bad Guy in?',o:['2017','2018','2019','2020'],c:2},
+  {q:'Who sang Rolling in the Deep?',o:['Beyonce','Adele','Amy Winehouse','Rihanna'],c:1},
+  {q:'Which artist is the Queen of Pop?',o:['Whitney Houston','Mariah Carey','Madonna','Janet Jackson'],c:2},
+  {q:'Which rapper released Gods Plan in 2018?',o:['Kanye West','J. Cole','Drake','Lil Wayne'],c:2},
+  {q:'SZAs debut studio album was?',o:['Ctrl','Good Days','SOS','Z'],c:0},
+  {q:'Lead vocalist of Coldplay?',o:['Thom Yorke','Chris Martin','Ed OBrien','Dave Grohl'],c:1},
+  {q:'Harry Styles number one hit in 2022?',o:['Watermelon Sugar','Adore You','As It Was','Golden'],c:2},
+  {q:'Which K-pop group released Dynamite?',o:['EXO','BLACKPINK','BTS','TWICE'],c:2},
+  {q:'Olivia Rodrigos debut single?',o:['Good 4 U','Drivers License','Brutal','Deja Vu'],c:1},
+  {q:'Which Fleetwood Mac song went viral on TikTok 2020?',o:['Go Your Own Way','The Chain','Dreams','Gold Dust Woman'],c:2},
+  {q:'Bad Bunny is known for which genre?',o:['Reggaeton','Salsa','Bachata','Flamenco'],c:0},
+  {q:'Which artist sang Blinding Lights?',o:['Bruno Mars','Justin Timberlake','The Weeknd','Post Malone'],c:2},
+  {q:'Sabrina Carpenters 2024 album?',o:['Singular','emails i cant send','Short n Sweet','EVOLution'],c:2},
+  {q:'Chappell Roans breakthrough hit?',o:['Casual','Pink Pony Club','Good Luck Babe','Femininomenon'],c:2},
+  {q:'Which band released Mr. Brightside?',o:['Arctic Monkeys','The Killers','Franz Ferdinand','Interpol'],c:1},
+  {q:'Who released Old Town Road?',o:['Post Malone','Lil Nas X','Tyler the Creator','Travis Scott'],c:1},
+  {q:'Arctic Monkeys are from?',o:['London','Manchester','Sheffield','Leeds'],c:2},
+  {q:'Who sang Shallow with Lady Gaga?',o:['Bradley Cooper','Ryan Gosling','Justin Timberlake','Harry Styles'],c:0},
+  {q:'Beyonces surprise 2013 album?',o:['Lemonade','4','Beyonce','Renaissance'],c:2},
+  {q:'Eminem is from which city?',o:['Chicago','New York','Detroit','Los Angeles'],c:2},
+  {q:'Michael Jacksons iconic dance move?',o:['The Robot','The Moonwalk','The Running Man','The Worm'],c:1},
+  {q:'Who sang Baby One More Time?',o:['Christina Aguilera','Britney Spears','Mandy Moore','Jessica Simpson'],c:1},
+  {q:'Which band released Come As You Are?',o:['Pearl Jam','Soundgarden','Nirvana','Alice in Chains'],c:2},
+  {q:'Lady Gagas debut album?',o:['Born This Way','The Fame','Artpop','Chromatica'],c:1},
+  {q:'Which NZ artist is known as Lorde?',o:['Ella Yelich-OConnor','Lily Allen','Lana Del Rey','Halsey'],c:0},
+  {q:'Tyler the Creator Grammy winning album?',o:['Flower Boy','Igor','Wolf','Call Me If You Get Lost'],c:1},
+  {q:'Birthplace of jazz?',o:['New York','Chicago','New Orleans','Memphis'],c:2},
+  {q:'Who wrote Hallelujah?',o:['Jeff Buckley','Leonard Cohen','Bob Dylan','Neil Young'],c:1},
+  {q:'Hotline Bling artist?',o:['Drake','Nav','Tory Lanez','PartyNextDoor'],c:0},
+  {q:'Outkast song with shake it like a Polaroid?',o:['Rosa Parks','Ms. Jackson','Hey Ya!','The Way You Move'],c:2},
+  {q:'Midnight Rain is from which Taylor Swift album?',o:['Folklore','Evermore','Midnights','Red'],c:2},
+  {q:'Who sang Crazy in Love?',o:['Beyonce','Rihanna','Ciara','Alicia Keys'],c:0},
+  {q:'Lordes debut album?',o:['Melodrama','Solar Power','Pure Heroine','Royals'],c:2},
+  {q:'Viva la Vida is by which band?',o:['Muse','Radiohead','Coldplay','U2'],c:2},
+  {q:'Eminem wrote Lose Yourself for which film?',o:['8 Mile','Southpaw','Get Rich or Die Tryin','Hustle and Flow'],c:0},
+  {q:'Nirvana released Nevermind in?',o:['1989','1991','1993','1995'],c:1},
+  {q:'Passionfruit is by?',o:['Frank Ocean','The Weeknd','Drake','Daniel Caesar'],c:2},
+  {q:'Who released Sweetener?',o:['Dua Lipa','Selena Gomez','Ariana Grande','Camila Cabello'],c:2},
+  {q:'Kendrick Lamars Not Like Us targeted?',o:['J. Cole','Meek Mill','Drake','Rick Ross'],c:2},
+  {q:'Billie Joe Armstrong fronts which band?',o:['Blink-182','Green Day','Sum 41','Good Charlotte'],c:1},
+  {q:'Post Malone released Circles in?',o:['2018','2019','2020','2021'],c:1},
+  {q:'Anti is an album by?',o:['Beyonce','Rihanna','Nicki Minaj','Alicia Keys'],c:1},
+  {q:'Frank Oceans Blonde released in?',o:['2014','2015','2016','2017'],c:2},
+  {q:'Who released Super Freaky Girl?',o:['Cardi B','Megan Thee Stallion','Nicki Minaj','Doja Cat'],c:2},
+  {q:'Paul McCartney was in?',o:['Rolling Stones','The Who','The Beatles','The Kinks'],c:2},
+  {q:'Lizzo plays which instrument on stage?',o:['Saxophone','Trumpet','Flute','Clarinet'],c:2},
+  {q:'Olivia Rodrigos debut album?',o:['Sour','Guts','Good 4 U','Deja Vu'],c:0},
+  {q:'Dreams by Fleetwood Mac is from?',o:['Tango in the Night','Mirage','Rumours','Tusk'],c:2},
+  {q:'Imagine Dragons frontman?',o:['Ryan Reynolds','Dan Reynolds','Adam Levine','Brendon Urie'],c:1},
+  {q:'Australian artist who released Dance Monkey?',o:['Vance Joy','Tones and I','Sia','Flume'],c:1},
+  {q:'Harry Styles was originally in?',o:['The Wanted','5SOS','One Direction','NSYNC'],c:2},
+  {q:'Kendrick album with Alright?',o:['Section 80','Good Kid MAAD City','To Pimp a Butterfly','DAMN.'],c:2},
+  {q:'Nicki Minaj is from?',o:['Jamaica','Barbados','Trinidad and Tobago','Bahamas'],c:2},
+  {q:'Beyonces alter ego is?',o:['Yonce','Sasha Fierce','Queen Bee','Lemonade'],c:1},
+  {q:'Starboy features which duo?',o:['Twenty One Pilots','Daft Punk','Disclosure','Justice'],c:1},
+  {q:'Beyonce released Renaissance in?',o:['2020','2021','2022','2023'],c:2},
+  {q:'Song with lyric I met a girl who sang the blues?',o:['Hotel California','American Pie','Piano Man','Free Bird'],c:1},
+  {q:'Flume is from?',o:['New Zealand','United Kingdom','Australia','Canada'],c:2},
+  {q:'Dave Grohl plays which instrument in Foo Fighters?',o:['Bass','Guitar','Drums','Keyboard'],c:1},
+  {q:'Doja Cats Say So released in?',o:['2018','2019','2020','2021'],c:1},
+  {q:'Who released Call Me Maybe?',o:['Katy Perry','Carly Rae Jepsen','Meghan Trainor','Selena Gomez'],c:1},
+  {q:'Justin Biebers debut single?',o:['Baby','Love Yourself','One Time','Sorry'],c:2},
+  {q:'Troye Sivan hit Rush released in?',o:['2021','2022','2023','2024'],c:2},
+  {q:'Seven Nation Army is by?',o:['The Strokes','The White Stripes','The Black Keys','The Raconteurs'],c:1},
+  {q:'Ariana Grande Thank U Next released in?',o:['2016','2017','2018','2019'],c:2},
+  {q:'Childish Gambinos debut album?',o:['Because the Internet','Camp','Awaken My Love','3.15.20'],c:1},
+  {q:'Ice Spice is from which borough?',o:['Brooklyn','Queens','The Bronx','Manhattan'],c:2},
+  {q:'Sabrina Carpenter Espresso released in?',o:['2022','2023','2024','2021'],c:2},
+  {q:'Which artist released Future Nostalgia?',o:['Dua Lipa','Doja Cat','Cardi B','Ariana Grande'],c:0},
+  {q:'Which band released Somebody That I Used to Know?',o:['Foster the People','Gotye','Of Monsters and Men','Grouplove'],c:1},
+  {q:'Which artist released Happier Than Ever in 2021?',o:['Olivia Rodrigo','Billie Eilish','Doja Cat','Dua Lipa'],c:1},
+  {q:'Who collaborated with Beyonce on Perfect Duet?',o:['John Legend','Ed Sheeran','Bruno Mars','Sam Smith'],c:1},
+  {q:'Which artist sang Watermelon Sugar?',o:['Justin Bieber','Shawn Mendes','Harry Styles','Niall Horan'],c:2},
+  {q:'Who released When We All Fall Asleep Where Do We Go?',o:['Dua Lipa','Billie Eilish','Lorde','Lana Del Rey'],c:1}
+];
+
+var curLv=0,curQ=0,lives=3,corr=0,totCorr=0,ans=false,prizes=[],used=[],gs=0,tots=0,ti=null,nm='',em='',sub=false;
+
+function g(id){return document.getElementById(id);}
+function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function getQ(){if(used.length>=Q.length)used=[];var av=[];for(var i=0;i<Q.length;i++){if(used.indexOf(i)===-1)av.push(i);}var idx=av[Math.floor(Math.random()*av.length)];used.push(idx);return Q[idx];}
+function pad(n){return n<10?'0'+n:n;}
+function showScreen(id){var all=['sWelcome','sGame','sRetry','sEmail','sLvDone','sOver','sFinal'];for(var i=0;i<all.length;i++){var e=g(all[i]);if(e)e.classList.remove('on');}var t=g(id);if(t)t.classList.add('on');}
+function showTab(t){g('tab1').classList.toggle('on',t==='game');g('tab2').classList.toggle('on',t==='lb');g('gameArea').style.display=t==='game'?'block':'none';g('lbArea').style.display=t==='lb'?'block':'none';if(t==='lb')renderLb();}
+function startClock(){clearInterval(ti);ti=setInterval(function(){var s=Math.floor((Date.now()-gs)/1000);var e=g('timerEl');if(e)e.textContent=Math.floor(s/60)+':'+pad(s%60);tots=s;},1000);}
+function stopClock(){clearInterval(ti);ti=null;}
+function startGame(){curLv=0;prizes=[];used=[];totCorr=0;tots=0;gs=Date.now();startLv();}
+function restartGame(){stopClock();startGame();}
+function retryLevel(){startLv();}
+function startLv(){var l=LV[curLv];lives=l.lv;curQ=0;corr=0;showScreen('sGame');if(!ti)startClock();hud();loadQ();}
+function hud(){var l=LV[curLv];var e=g('lvTag');if(e)e.textContent='Level '+(curLv+1)+': '+l.n;var lv='';for(var i=0;i<l.lv;i++){lv+=(i<lives?'+':'-');if(i<l.lv-1)lv+=' ';}var li=g('livesEl');if(li)li.textContent=lv;var pf=g('pFill');if(pf)pf.style.width=(curQ/l.q*100)+'%';}
+function loadQ(){var qa=g('qArea');if(qa)qa.innerHTML='<div class="loading"><div class="mrec"></div><p>Cueing up your question...</p></div>';var q=getQ();setTimeout(function(){renderQ(q);},300);}
+function renderQ(q){var l=LV[curLv];ans=false;var sh=shuffle([0,1,2,3]);var nc=sh.indexOf(q.c);var opts='';var lb=['A','B','C','D'];for(var i=0;i<4;i++){opts+='<button class="opt" onclick="pick(this,'+i+','+nc+')">'+lb[i]+'. '+q.o[sh[i]]+'</button>';}var qa=g('qArea');if(qa)qa.innerHTML='<div class="qcount">Question '+(curQ+1)+' of '+l.q+' - need all '+l.q+' correct</div><div class="question">'+q.q+'</div><div class="opts">'+opts+'</div><div class="fb" id="fb"></div><button class="btn nxt" id="nxt" onclick="nextQ()">Next Question</button>';}
+function pick(btn,sel,corr2){if(ans)return;ans=true;var ob=document.querySelectorAll('.opt');for(var i=0;i<ob.length;i++)ob[i].disabled=true;if(ob[corr2])ob[corr2].classList.add('ok');var fb=g('fb');if(sel===corr2){btn.classList.add('ok');var m=['Yes nailed it!','That is the one.','You got it.','Right on the money.'];if(fb){fb.textContent=m[Math.floor(Math.random()*m.length)];fb.className='fb g';}corr++;totCorr++;}else{btn.classList.add('no');var m2=['So close!','Wrong - check the green one.','Not quite.'];if(fb){fb.textContent=m2[Math.floor(Math.random()*m2.length)];fb.className='fb b';}lives--;hud();if(lives<=0){setTimeout(gameOver,1200);return;}}var nx=g('nxt');if(nx)nx.style.display='block';}
+function nextQ(){curQ++;var pf=g('pFill');if(pf)pf.style.width=(curQ/LV[curLv].q*100)+'%';if(curQ>=LV[curLv].q)checkLv();else loadQ();}
+function checkLv(){if(corr===5){if(sub){lvDone();}else{var et=g('emailTitle');if(et)et.textContent='Level '+(curLv+1)+' - Perfect Score';var en=g('nameIn');if(en)en.value=nm||'';var ei=g('emailIn');if(ei)ei.value=em||'';var ee=g('emailErr');if(ee)ee.textContent='';showScreen('sEmail');}}else{var rs=g('retryScore');if(rs)rs.textContent=corr+'/5';showScreen('sRetry');}}
+function submitEmail(){var name=g('nameIn').value.trim();var email=g('emailIn').value.trim();var err=g('emailErr');if(!name){if(err)err.textContent='Please enter your name.';return;}if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){if(err)err.textContent='Please enter a valid email.';return;}if(err)err.textContent='';nm=name;em=email;fetch('https://a.klaviyo.com/client/subscriptions/?company_id='+NK,{method:'POST',headers:{'Content-Type':'application/json','revision':'2023-12-15'},body:JSON.stringify({data:{type:'subscription',attributes:{list_id:NL,custom_source:'Trivia',profile:{data:{type:'profile',attributes:{email:email,first_name:name,properties:{trivia_level:curLv+1,code:LV[curLv].code}}}}}}}})}).catch(function(){});sub=true;lvDone();}
+function skipEmail(){lvDone();}
+function lvDone(){var l=LV[curLv];prizes.push({level:curLv+1,prize:l.prize,code:l.code});var di=g('doneIcon');if(di)di.textContent=curLv===4?'Gold!':'Nice!';var dt=g('doneTitle');if(dt)dt.textContent=curLv===4?'All 5 Levels Complete':'Level '+(curLv+1)+' Complete';var ds=g('doneSub');if(ds)ds.textContent='Perfect score - 5/5. Here is your reward:';var pn=g('prizeName');if(pn)pn.textContent=l.prize;var pc=g('prizeCode');if(pc)pc.textContent=l.code;var pd=g('prizeDesc');if(pd)pd.textContent=l.desc;var nb=g('nextLvBtn');if(nb){if(curLv>=4){nb.textContent='See My Final Score';nb.onclick=showFinal;}else{nb.textContent='Level '+(curLv+2)+': '+LV[curLv+1].n;nb.onclick=nextLevel;}}showScreen('sLvDone');}
+function nextLevel(){curLv++;startLv();}
+function showFinal(){stopClock();var m=Math.floor(tots/60),s=tots%60;var sc=Math.max(0,(prizes.length*1000)-tots);var fb=g('finalScore');if(fb)fb.innerHTML='<strong>Your Score: '+sc.toLocaleString()+' pts</strong><br>Levels: '+prizes.length+'/5 | Time: '+m+':'+pad(s);var fl=g('finalPrizes');if(fl){var h='';for(var i=0;i<prizes.length;i++){h+='<div class="prow"><div class="prow-lv">Level '+prizes[i].level+'</div><div>'+prizes[i].prize+'</div><div class="prow-code">'+prizes[i].code+'</div></div>';}fl.innerHTML=h;}if(nm)saveLb(nm,prizes.length,tots,sc);showScreen('sFinal');}
+function gameOver(){stopClock();var os=g('overScore');if(os)os.textContent=totCorr;var w=g('overWrap');if(prizes.length>0&&w){w.style.display='block';var ol=g('overPrizes');if(ol){var h='';for(var i=0;i<prizes.length;i++){h+='<div class="prow"><div class="prow-lv">Level '+prizes[i].level+'</div><div>'+prizes[i].prize+'</div><div class="prow-code">'+prizes[i].code+'</div></div>';}ol.innerHTML=h;}if(nm)saveLb(nm,prizes.length,tots,Math.max(0,(prizes.length*1000)-tots));}else if(w)w.style.display='none';showScreen('sOver');}
+function saveLb(name,lv,s,sc){try{var lb=getLb();lb.push({name:name,lv:lv,s:s,sc:sc,date:new Date().toLocaleDateString('en-AU',{day:'numeric',month:'short'})});lb.sort(function(a,b){return b.sc-a.sc;});localStorage.setItem('ns_lb5',JSON.stringify(lb.slice(0,20)));}catch(e){}}
+function getLb(){try{return JSON.parse(localStorage.getItem('ns_lb5')||'[]');}catch(e){return[];}}
+function clearLb(){if(confirm('Clear the leaderboard?')){try{localStorage.removeItem('ns_lb5');}catch(e){}renderLb();}}
+function renderLb(){var con=g('lbContent');if(!con)return;var lb=getLb(),medals=['1st','2nd','3rd'];if(!lb.length){con.innerHTML='<div class="lbempty">No scores yet - be the first to play.</div>';return;}var h='<table class="lbtbl"><thead><tr><th>Rank</th><th>Name</th><th>Levels</th><th>Time</th><th>Score</th></tr></thead><tbody>';for(var i=0;i<lb.length;i++){var e=lb[i],mn=Math.floor(e.s/60),sc=e.s%60;h+='<tr><td class="lbrank">'+(medals[i]||i+1)+'</td><td class="lbname">'+e.name+'</td><td style="text-align:center;">'+e.lv+'/5</td><td style="text-align:right;">'+mn+':'+pad(sc)+'</td><td class="lbsc">'+e.sc.toLocaleString()+'</td></tr>';}con.innerHTML=h+'</tbody></table>';}
+</script>
+</body>
+</html>
